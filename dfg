@@ -1,0 +1,72 @@
+-- Services
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+
+local LP = Players.LocalPlayer
+
+-- Character helper
+local function getChar()
+    return LP.Character or LP.CharacterAdded:Wait()
+end
+
+-- State
+local desyncOn = false
+local unwalkOn = false
+local desyncConn
+local unwalkConn
+
+-- GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "BrainrotNoToolGUI"
+gui.ResetOnSpawn = false
+gui.Parent = game.CoreGui
+
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.fromOffset(240, 150)
+frame.Position = UDim2.fromScale(0.5, 0.5)
+frame.AnchorPoint = Vector2.new(0.5, 0.5)
+frame.BackgroundColor3 = Color3.fromRGB(25,25,25)
+frame.BorderSizePixel = 0
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 12)
+
+-- Title
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, -40, 0, 30)
+title.Position = UDim2.new(0, 10, 0, 5)
+title.Text = "Steal a Brainrot"
+title.Font = Enum.Font.SourceSansBold
+title.TextSize = 18
+title.TextColor3 = Color3.new(1,1,1)
+title.BackgroundTransparency = 1
+title.TextXAlignment = Left
+
+-- Close button
+local close = Instance.new("TextButton", frame)
+close.Size = UDim2.fromOffset(24,24)
+close.Position = UDim2.new(1, -30, 0, 8)
+close.Text = "X"
+close.Font = Enum.Font.SourceSansBold
+close.TextSize = 16
+close.TextColor3 = Color3.new(1,1,1)
+close.BackgroundColor3 = Color3.fromRGB(60,0,0)
+close.BorderSizePixel = 0
+Instance.new("UICorner", close).CornerRadius = UDim.new(0,6)
+
+close.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+-- Dragging
+do
+    local dragging, dragStart, startPos
+    frame.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 then
+            dragging = true
+            dragStart = input.Position
+            startPos = frame.Position
+        end
+    end)
+
+    UIS.InputChanged:Connect(function(input)
+        if dragging and input.UserInputType == Enum.UserInputType.
